@@ -1,0 +1,86 @@
+:root {
+  --bg: #f4efe6;
+  --ink: #2b2a28;
+  --muted: #6b665e;
+  --card: #fffdf8;
+  --line: #d9d1c3;
+  --cell-a: #fbf3df;
+  --cell-b: #f1e4c6;
+  --accent: #2f6f5e;
+  --accent-ink: #fff;
+  --snake: #c0392b;
+  --ladder: #8a5a2b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1b19;
+    --ink: #ece7de;
+    --muted: #a39d92;
+    --card: #262522;
+    --line: #3b3934;
+    --cell-a: #2d2b27;
+    --cell-b: #35322c;
+    --accent: #4fae93;
+    --accent-ink: #10221c;
+    --snake: #e5655a;
+    --ladder: #d29a5c;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1040px; margin: 0 auto; padding: 16px; }
+
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.01em; }
+.setup { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.setup label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 0.9rem; }
+select { font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+
+button {
+  font: inherit; font-weight: 600;
+  padding: 10px 18px; border-radius: 8px; border: 0;
+  background: var(--accent); color: var(--accent-ink); cursor: pointer;
+}
+button:disabled { opacity: 0.45; cursor: default; }
+button.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 6px 12px; }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 20px; align-items: start; }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+
+.board-wrap { position: relative; width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.board { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); width: 100%; height: 100%; }
+.cell { position: relative; background: var(--cell-a); font-size: clamp(9px, 1.4vw, 13px); color: var(--muted); padding: 3px 4px; }
+.cell.alt { background: var(--cell-b); }
+.cell.goal { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.overlay, .tokens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.token {
+  position: absolute; width: 4.2%; height: 4.2%; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.9); box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  transform: translate(-50%, -50%);
+  transition: left 0.18s ease, top 0.18s ease;
+}
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.turn { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.dice-row { display: flex; align-items: center; gap: 14px; }
+.die { width: 56px; height: 56px; border-radius: 10px; border: 1px solid var(--line); display: grid; place-items: center; font-size: 1.8rem; font-weight: 700; background: var(--bg); }
+.die.rolling { animation: shake 0.35s linear infinite; }
+@keyframes shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+.players { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.92rem; }
+.players li { display: flex; align-items: center; gap: 8px; }
+.players li.active { font-weight: 700; }
+.players .pos { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.log { margin: 0; padding-left: 18px; max-height: 220px; overflow-y: auto; font-size: 0.85rem; color: var(--muted); display: flex; flex-direction: column-reverse; }
+
+.winner { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: grid; place-items: center; padding: 16px; }
+.winner.hidden { display: none; }
+.winner-card { background: var(--card); border-radius: 12px; padding: 28px 32px; text-align: center; max-width: 360px; }
+.winner-card h2 { margin: 0 0 16px; }
