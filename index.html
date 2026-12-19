@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snakes and Ladders</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Snakes &amp; Ladders</h1>
+    <div class="setup">
+      <label>Players
+        <select id="playerCount">
+          <option value="2" selected>2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="vsCpu"> Others are computer</label>
+      <button id="newGame" class="secondary">New game</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="board-wrap">
+      <div id="board" class="board" aria-label="Game board"></div>
+      <svg id="overlay" class="overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div id="tokens" class="tokens"></div>
+    </div>
+
+    <aside class="panel">
+      <div id="turn" class="turn"></div>
+      <div class="dice-row">
+        <div id="die" class="die" aria-live="polite">🎲</div>
+        <button id="roll">Roll</button>
+      </div>
+      <ul id="players" class="players"></ul>
+      <ol id="log" class="log"></ol>
+    </aside>
+  </div>
+
+  <div id="winner" class="winner hidden">
+    <div class="winner-card">
+      <h2 id="winnerText"></h2>
+      <button id="playAgain">Play again</button>
+    </div>
+  </div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
